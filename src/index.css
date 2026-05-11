@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600:700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-surface: #210e0a;
+  --color-surface-bright: #4c332d;
+  --color-surface-container-lowest: #1b0906;
+  --color-surface-container-low: #2b1611;
+  --color-surface-container: #2f1a15;
+  --color-surface-container-high: #3b241f;
+  --color-surface-container-highest: #472f29;
+  --color-on-surface: #ffdad2;
+  --color-on-surface-variant: #d8c1bf;
+  
+  --color-primary: #ffb3af;
+  --color-on-primary: #561e1d;
+  --color-primary-container: #cb7b77;
+  --color-on-primary-container: #4e1717;
+  
+  --color-secondary: #b2cad3;
+  --color-on-secondary: #1d343b;
+  --color-secondary-container: #364c54;
+  --color-on-secondary-container: #a4bcc5;
+  
+  --color-tertiary: #54d7f3;
+  --color-on-tertiary: #003640;
+  --color-tertiary-container: #009fb8;
+  --color-on-tertiary-container: #002f37;
+  
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  
+  --color-outline: #a18c8a;
+  --color-outline-variant: #534342;
+  
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+  }
+}
+
+.glass-card {
+  @apply bg-white/10 backdrop-blur-xl border border-white/10;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

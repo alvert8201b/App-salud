@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+
+    // --- USERS ---
+    match /users/{userId} {
+      function isValidUser(data) {
+        return data.uid == request.auth.uid 
+          && data.displayName is string && data.displayName.size() <= 100
+          && data.email is string && data.email.size() <= 100
+          && (data.photoURL == null || (data.photoURL is string && data.photoURL.size() <= 500))
+          && (data.stats == null || data.stats is map);
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false; // Users cannot search for other private profiles
+      allow create: if isOwner(userId) && isValidUser(incoming());
+      allow update: if isOwner(userId) && isValidUser(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email;
+    }
+
+    // --- POSTS ---
+    match /posts/{postId} {
+      function isValidPost(data) {
+        return data.authorId == request.auth.uid
+          && data.content is string && data.content.size() <= 1000
+          && (data.image == null || (data.image is string && data.image.size() <= 500))
+          && data.createdAt == request.time
+          && data.updatedAt == request.time;
+      }
+
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidId(postId) && isValidPost(incoming());
+      allow update: if isSignedIn() && (
+        // Action: Like (any signed-in user can toggle their uid in the likes array)
+        (incoming().diff(existing()).affectedKeys().hasOnly(['likes', 'updatedAt']) 
+         && incoming().updatedAt == request.time) ||
+        // Action: Edit (only author)
+        (isOwner(existing().authorId) && isValidPost(incoming()))
+      );
+      allow delete: if isOwner(existing().authorId);
+    }
+
+    // --- LOCATIONS ---
+    match /locations/{locationId} {
+      allow read: if isSignedIn();
+      allow write: if false; // Locations are system-provided for now
+    }
+  }
+}

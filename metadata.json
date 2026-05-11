@@ -1,0 +1,6 @@
+{
+  "name": "Salud Fit Siglo XXI",
+  "description": "Una aplicación avanzada de bienestar y fitness con enfoque en comunidad, métricas en tiempo real y mapas interactivos.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["auth", "firestore"]
+}

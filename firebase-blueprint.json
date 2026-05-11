@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile with health stats",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "steps": { "type": "number" },
+            "stepsGoal": { "type": "number" },
+            "bpm": { "type": "number" },
+            "kcal": { "type": "number" },
+            "sleep": { "type": "number" }
+          }
+        }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "Post": {
+      "title": "Community Post",
+      "description": "A social post shared by a user",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "content": { "type": "string" },
+        "image": { "type": "string" },
+        "type": { "type": "string", "enum": ["workout", "meal", "general"] },
+        "kcal": { "type": "number" },
+        "likes": { "type": "array" },
+        "commentsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "content", "createdAt"]
+    },
+    "Location": {
+      "title": "Map Location",
+      "description": "Recommended gyms, restaurants or routes",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["gym", "restaurant", "route"] },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" },
+        "isOpen": { "type": "boolean" },
+        "distance": { "type": "string" },
+        "time": { "type": "string" },
+        "occupancy": { "type": "string" }
+      },
+      "required": ["name", "type", "lat", "lng"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Private user profiles and stats"
+    },
+    "posts/{postId}": {
+      "schema": "Post",
+      "description": "Public community feed posts"
+    },
+    "locations/{locationId}": {
+      "schema": "Location",
+      "description": "Public locations for the map"
+    }
+  }
+}
